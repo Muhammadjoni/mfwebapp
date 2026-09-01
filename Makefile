@@ -2,9 +2,9 @@ DB_DSN ?= postgres://mfuser:mfpass@localhost:5432/mfwebapp?sslmode=disable
 
 .PHONY: db db-stop backend frontend-user frontend-admin dev build
 
-## Start PostgreSQL and Redis in Docker
+## Start PostgreSQL, Redis, and pgAdmin in Docker
 db:
-	docker-compose up postgres redis -d
+	docker-compose up postgres redis pgadmin -d
 
 ## Stop all containers
 db-stop:

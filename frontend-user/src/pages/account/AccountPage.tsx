@@ -5,11 +5,11 @@ import { useNavigate } from 'react-router-dom'
 
 export default function AccountPage() {
   const { t } = useTranslation()
-  const { user, logout } = useAuthStore()
+  const { user, refreshToken, logout } = useAuthStore()
   const navigate = useNavigate()
 
   const handleLogout = async () => {
-    try { await authApi.logout() } catch {}
+    try { if (refreshToken) await authApi.logout(refreshToken) } catch {}
     logout()
     navigate('/login')
   }
